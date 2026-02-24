@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DriveScape | Google Maps Driving Simulator</title>
+    <meta
+      name="description"
+      content="DriveScape is a browser-based driving simulator powered by Google Maps with realistic vehicle handling."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">DriveScape</a>
+        <nav>
+          <a href="#simulator">Simulator</a>
+          <a href="#features">Features</a>
+          <a href="#how-to">How to use</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-content">
+          <h1>Realistic driving on top of Google Maps</h1>
+          <p>
+            Train steering feel, throttle control, and route familiarity in a lightweight web simulator with
+            arcade-realistic physics.
+          </p>
+          <a class="cta" href="#simulator">Start Driving</a>
+        </div>
+      </section>
+
+      <section id="simulator" class="simulator-section container">
+        <div class="app-shell">
+          <aside class="hud">
+            <h2>Driving Simulator</h2>
+            <p class="subtitle">Google Maps + realistic vehicle physics</p>
+
+            <section class="metric-grid">
+              <div class="metric-card">
+                <span class="label">Speed</span>
+                <span id="speedValue" class="value">0 km/h</span>
+              </div>
+              <div class="metric-card">
+                <span class="label">Gear</span>
+                <span id="gearValue" class="value">N</span>
+              </div>
+              <div class="metric-card">
+                <span class="label">Heading</span>
+                <span id="headingValue" class="value">0°</span>
+              </div>
+              <div class="metric-card">
+                <span class="label">Throttle</span>
+                <span id="throttleValue" class="value">0%</span>
+              </div>
+            </section>
+
+            <section class="controls">
+              <h3>Controls</h3>
+              <ul>
+                <li><kbd>W</kbd> Accelerate</li>
+                <li><kbd>S</kbd> Brake / reverse</li>
+                <li><kbd>A</kbd> Steer left</li>
+                <li><kbd>D</kbd> Steer right</li>
+                <li><kbd>Space</kbd> Handbrake</li>
+                <li><kbd>R</kbd> Reset to start</li>
+              </ul>
+            </section>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="followCamera" checked />
+              Follow vehicle camera
+            </label>
+
+            <p id="status" class="status">Add your Google Maps API key in <code>config.js</code> to load map tiles.</p>
+          </aside>
+
+          <div id="map"></div>
+        </div>
+      </section>
+
+      <section id="features" class="container info-grid">
+        <article>
+          <h3>Physics-tuned driving</h3>
+          <p>Acceleration, braking, drag, and speed-aware steering are tuned for a believable road feel.</p>
+        </article>
+        <article>
+          <h3>Map-based world</h3>
+          <p>Drive on real streets rendered by Google Maps and rotate camera heading with the vehicle.</p>
+        </article>
+        <article>
+          <h3>Easy to customize</h3>
+          <p>Change max speed, turn rate, or spawn point directly from the simple configuration file.</p>
+        </article>
+      </section>
+
+      <section id="how-to" class="container how-to">
+        <h3>How to run locally</h3>
+        <ol>
+          <li>Add your Google Maps JavaScript API key in <code>config.js</code>.</li>
+          <li>Run <code>python3 -m http.server 8080</code> in this folder.</li>
+          <li>Open <code>http://localhost:8080</code> in your browser.</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">DriveScape © 2026 · Browser driving simulator demo.</div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="simulator.js"></script>
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=__API_KEY__&libraries=geometry&callback=initSimulator"
+      id="googleMapsScript"
+    ></script>
+  </body>
+</html>
